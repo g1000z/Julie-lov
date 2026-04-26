@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julie 💥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:    #e8a0a8;
+  --rose:    #c9606e;
+  --blush:   #fdf0f2;
+  --soft:    #f7dde1;
+  --white:   #ffffff;
+  --ink:     #2a1a1d;
+  --muted:   #a07880;
+}
+
+body {
+  background: var(--blush);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: up 0.7s ease 0.3s forwards;
+}
+
+.name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(96px, 22vw, 180px);
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--ink);
+  opacity: 0;
+  animation: up 1s ease 0.5s forwards;
+}
+.name em {
+  font-style: italic;
+  color: var(--rose);
+  display: block;
+}
+
+.tag {
+  margin-top: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(15px, 2.5vw, 20px);
+  font-style: italic;
+  color: var(--muted);
+  opacity: 0;
+  animation: up 1s ease 0.9s forwards;
+}
+
+.pill {
+  margin-top: 36px;
+  display: inline-block;
+  border: 1px solid var(--pink);
+  border-radius: 100px;
+  padding: 10px 24px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0;
+  animation: up 1s ease 1.2s forwards;
+}
+
+.arrow {
+  margin-top: 60px;
+  opacity: 0;
+  animation: fadeIn 1s ease 2s forwards;
+  color: var(--pink);
+  font-size: 20px;
+}
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ── LINE ── */
+.line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(var(--pink), transparent);
+  margin: 0 auto;
+}
+
+/* ── CARDS ── */
+.cards {
+  padding: 80px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 540px) { .cards { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px 28px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.card.visible { opacity: 1; transform: translateY(0); }
+.card:nth-child(2) { transition-delay: 0.1s; }
+.card:nth-child(3) { transition-delay: 0.2s; }
+.card:nth-child(4) { transition-delay: 0.3s; }
+
+.card-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--rose);
+  margin-bottom: 8px;
+}
+
+.card-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ── QUOTE ── */
+.quote-wrap {
+  padding: 80px 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.quote-wrap.visible { opacity: 1; transform: translateY(0); }
+
+.quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 4.5vw, 42px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 600px;
+  margin: 0 auto;
+}
+.quote em { color: var(--rose); font-style: italic; }
+
+/* ── FINAL ── */
+.final {
+  padding: 80px 24px 120px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.final.visible { opacity: 1; transform: translateY(0); }
+
+.boom {
+  font-size: 52px;
+  display: block;
+  margin-bottom: 24px;
+  animation: bob 2.5s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-10px) rotate(4deg); }
+}
+
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 9vw, 80px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.final-title em { font-style: italic; color: var(--rose); }
+
+.final-sub {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sig {
+  margin-top: 60px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+}
+.sig strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--rose);
+  margin-top: 4px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="eyebrow">uma mensagem para</p>
+  <h1 class="name">Ju<em>lie</em></h1>
+  <p class="tag">a mais fofa dinamite · princesa devoradora de pele</p>
+  <p class="arrow">↓</p>
+</section>
+
+<div class="line"></div>
+
+<!-- CARDS -->
+<div class="cards">
+  <div class="card">
+    <span class="card-icon"></span>
+    <p class="card-title">O nome no snap</p>
+    <p class="card-text">Perguntar seu nome foi a melhor coisa. Zero arrependimento.</p>
+  </div>
+  <div class="card">
+    <span class="card-icon"></span>
+    <p class="card-title">Mal posso esperar</p>
+    <p class="card-text">Não vejo a hora de te conhecer, e já tenho mais surpresas pra vocêkkkkk.</p>
+  </div>
+  <div class="card">
+    <span class="card-icon"></span>
+    <p class="card-title">Simples e real</p>
+    <p class="card-text">Sem jogos. Só simplicidade e humildade do jeito que tem que serr</p>
+  </div>
+  <div class="card">
+    <span class="card-icon"></span>
+    <p class="card-title">Uma coisa foda</p>
+    <p class="card-text">Confia. A gente vai se dar muuito bem, eu espero..</p>
+  </div>
+</div>
+
+<div class="line"></div>
+
+<!-- QUOTE -->
+<div class="quote-wrap">
+  <p class="quote">
+    Você não precisa de nada além de<br>
+    confiar na minha <em>simplicidade</em><br>
+    pra ter o máximo de carinho.
+  </p>
+</div>
+
+<div class="line"></div>
+
+<!-- FINAL -->
+<div class="final">
+  <h2 class="final-title"><em>Julie,</em><br>topa?</h2>
+  <p class="final-sub">as surpresas já estão a caminho</p>
+  <div class="sig">
+    com coragem e muita animação:
+    <strong> alguém que não vai te decepcionar.</strong>
+  </div>
+</div>
+
+<footer>feito com muuuuuita coragem · <span id="yr"></span></footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.card, .quote-wrap, .final').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
